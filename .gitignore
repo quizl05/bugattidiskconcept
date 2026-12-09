@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.log
+
+# Blender backups and render previews
+*.blend1
+design/blend/_prev*.png
+design/blend/_prev*.jpg
+
+# build / tool caches
+*.tsbuildinfo
+__pycache__/
