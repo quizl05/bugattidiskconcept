@@ -151,7 +151,7 @@ export default function Nav({ onSelectModel }: { onSelectModel: (i: number) => v
           style={{ background: 'linear-gradient(to bottom, rgba(5,6,7,0.85), rgba(5,6,7,0))' }}
         />
         <a href="#" className="whitespace-nowrap font-medium text-text">
-          APEX WHEELS
+          ROTARE
         </a>
         <div className="flex items-center gap-10">
           {links.map((l) => (

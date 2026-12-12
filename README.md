@@ -1,4 +1,4 @@
-# APEX Wheels — unofficial concept
+# Rotare — unofficial concept
 
 A scroll-driven showcase of wheel designs for six Bugatti models, built as a portfolio piece. The hero pins a rotating wheel behind a huge wordmark and a ring of light. The models section has a paginated picker and an interactive 3D viewer. Every wheel was modeled by hand in Blender and exported as a Draco-compressed glTF.
 

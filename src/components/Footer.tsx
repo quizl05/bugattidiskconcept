@@ -64,7 +64,7 @@ export default function Footer({ onSelectModel }: { onSelectModel: (i: number) =
         className="pointer-events-none absolute left-[3vw] top-1/2 -translate-y-1/2 select-none font-light leading-none text-text opacity-[0.08]"
         style={{ fontSize: '15vw', letterSpacing: '0.2em' }}
       >
-        APEX
+        ROTARE
       </span>
 
       {/* three columns over the wordmark */}

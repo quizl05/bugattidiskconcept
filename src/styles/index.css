@@ -38,16 +38,16 @@
   }
 }
 
-/* Hero wordmark letters: desktop 15vw on the centre line; < 768px 26vw on the lower part of the disc */
+/* Hero wordmark letters: landscape 13vw on the centre line; portrait or < 768px 18vw under the disc */
 .hero-letter {
   left: var(--l);
   top: 50%;
-  font-size: 15vw;
+  font-size: 13vw;
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (orientation: portrait) {
   .hero-letter {
     left: var(--lm);
     top: var(--tm);
-    font-size: 26vw;
+    font-size: 18vw;
   }
 }

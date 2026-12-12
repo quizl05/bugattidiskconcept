@@ -5,16 +5,18 @@ import WheelStage from './WheelStage'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// drift: horizontal shift on scroll, in vw (A/X outward 8vw, P/E outward 4vw)
-// left = desktop position; leftM = < 768px (see .hero-letter in index.css).
-// Mobile disc is 86vw wide, so the row sits on the lower part of the disc (D = disc size)
-// where it narrows: A/X at the edges, P/E half hidden behind the rim.
+// ROTARE: three letters on each side of the disc, T/A peek out from behind the rim.
+// drift: horizontal shift on scroll, in vw (outer letters travel furthest)
+// left = landscape position; leftM = portrait or < 768px (see .hero-letter in index.css):
+// there the word is one evenly spaced row just below the disc.
 const DM = 'min(58vh, 86vw)'
 const LETTERS = [
-  { c: 'A', left: '9%', leftM: '9%', drift: -8 },
-  { c: 'P', left: 'calc(50% - 26vh - 1.5vw)', leftM: `calc(50% - ${DM} * 0.3)`, drift: -4 },
-  { c: 'E', left: 'calc(50% + 26vh + 1.5vw)', leftM: `calc(50% + ${DM} * 0.3)`, drift: 4 },
-  { c: 'X', left: '91%', leftM: '91%', drift: 8 },
+  { c: 'R', left: '7%', leftM: '9%', drift: -8 },
+  { c: 'O', left: 'calc(28.5% - 13vh - 0.75vw)', leftM: '25.4%', drift: -6 },
+  { c: 'T', left: 'calc(50% - 26vh - 1.5vw)', leftM: '41.8%', drift: -4 },
+  { c: 'A', left: 'calc(50% + 26vh + 1.5vw)', leftM: '58.2%', drift: 4 },
+  { c: 'R', left: 'calc(71.5% + 13vh + 0.75vw)', leftM: '74.6%', drift: 6 },
+  { c: 'E', left: '93%', leftM: '91%', drift: 8 },
 ]
 
 export default function Hero() {
@@ -68,14 +70,14 @@ export default function Hero() {
 
   return (
     <section ref={ref} className="relative h-screen w-full overflow-x-clip bg-bg">
-      {/* wordmark: A/X at the edges, P/E peek out from behind the disc (rim radius ~26vh) */}
+      {/* wordmark: R/E at the edges, T/A peek out from behind the disc (rim radius ~26vh) */}
       <div ref={wordRef} className="absolute inset-0 z-0 overflow-hidden" style={{ opacity: 0.85 }} aria-hidden>
         {LETTERS.map(({ c, left, leftM }, k) => (
           // outer span positions (static CSS transform), inner span is animated by GSAP
           <span
-            key={c}
+            key={k}
             className="hero-letter absolute font-light leading-none"
-            style={{ '--l': left, '--lm': leftM, '--tm': `calc(50% - 4vh + ${DM} * 0.4)`, transform: 'translate(-50%, -50%)' } as React.CSSProperties}
+            style={{ '--l': left, '--lm': leftM, '--tm': `calc(50% - 4vh + ${DM} * 0.56)`, transform: 'translate(-50%, -50%)' } as React.CSSProperties}
           >
           <span
             ref={(el) => {
