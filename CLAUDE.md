@@ -12,7 +12,7 @@ Vite, React, TypeScript, Tailwind, GSAP (ScrollTrigger), Lenis, three, @react-th
 - Hero: huge spaced wordmark behind the wheel, thin glowing ring of light behind it, floor reflection, vignette.
 - UI minimal: tiny nav in corners, model index "01 / 06 — NAME" bottom left, "EXPLORE" bottom right, 1px line.
 - Shapes: radius 0–2px, no chamfers.
-- Build screens to match design/mockup-1.jpg.
+- Overall look: near-black full-bleed screen lit by one cool ring of light; a front-facing metallic wheel in the center over a floor reflection; a huge thin light-grey wordmark ROTARE, three letters each side, tucked behind the wheel on landscape and set just below it on portrait/mobile; tiny spaced nav at the top, model index, 1px line and "EXPLORE" at the bottom; lots of empty dark space.
 
 ## Motion spec
 - Smooth scroll: Lenis synced with GSAP ScrollTrigger.

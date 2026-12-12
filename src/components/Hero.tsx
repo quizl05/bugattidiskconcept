@@ -49,11 +49,13 @@ export default function Hero() {
       tl.to('.wheel-scroll', { rotation: 540, duration: 1 }, 0)
       // glare: band sweeps left -> right twice (reduced motion: stays centered)
       tl.fromTo('.wheel-glare', { xPercent: -100 }, { xPercent: 100, duration: 0.5, repeat: 1 }, 0)
-      // wordmark: letters drift outward, whole word rises and fades out
+      // wordmark: letters drift outward, whole word rises (landscape) and fades out
       LETTERS.forEach(({ drift }, k) => {
         tl.to(letterRefs.current[k], { x: () => (window.innerWidth * drift) / 100, duration: 1 }, 0)
       })
-      tl.to(wordRef.current, { y: () => -window.innerHeight * 0.06, opacity: 0, duration: 1 }, 0)
+      // (portrait / mobile: no rise, the row sits right under the disc and would slide behind it)
+      const rise = () => (window.matchMedia('(max-width: 767px), (orientation: portrait)').matches ? 0 : -window.innerHeight * 0.06)
+      tl.to(wordRef.current, { y: rise, opacity: 0, duration: 1 }, 0)
       // ring: swell and dim in the first half, back in the second
       tl.to('.wheel-ring', { scale: 1.08, opacity: 0.6, transformOrigin: '50% 50%', duration: 0.5 }, 0)
       tl.to('.wheel-ring', { scale: 1, opacity: 1, duration: 0.5 }, 0.5)
